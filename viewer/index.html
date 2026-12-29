@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Квартира 1:1</title>
+<meta name="claude:search" content="Трёхмерная модель квартиры для ремонта: прогулка от первого лица, макет, план с размерами и ракурсы при дневном и вечернем свете. В ней меряют рулеткой, примеряют отделку, ведут ведомость цен и ставят метки-правки прямо в комнате. Выглядит как чертёжный лист на кальке со штампом, внутри фотореалистичный интерьер. Похоже на 3D-тур, визуализацию интерьера или планировщик ремонта.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<!-- Исходники модели и порядок внесения правок: src/CLAUDE.md.txt -->
+<link rel="preload" href="fonts/osifont.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<link rel="modulepreload" href="js/main.js">
+<link rel="modulepreload" href="vendor/three.js">
+</head>
+<body data-mode="load">
+<main id="stage">
+  <canvas id="gl" tabindex="0" role="application" aria-label="Квартира в 3D. Стрелки или W A S D — идти, перетаскивание — осматриваться, нажатие на пол — подойти."></canvas>
+  <div id="mats" aria-hidden="true"><i></i><i></i></div>
+  <div id="still" hidden></div>
+  <svg id="ink" aria-hidden="true"></svg>
+  <div id="tags"></div>
+  <div id="frame" aria-hidden="true"></div>
+  <div id="draw" aria-hidden="true"></div>
+</main>
+
+<nav id="modes" class="sheet" aria-label="Виды"></nav>
+<div id="tools" role="toolbar" aria-label="Инструменты" aria-orientation="vertical"></div>
+<div id="low">
+  <button id="mini" class="sheet" type="button" aria-label="План: нажми на место, чтобы перейти туда"></button>
+  <div id="stick" aria-hidden="true"><i></i></div>
+</div>
+<div id="hours" class="sheet"></div>
+<div id="cutter" hidden></div>
+
+<aside id="stamp" class="sheet" aria-label="Штамп листа">
+  <section id="table" hidden></section>
+  <div id="grid">
+    <div class="cell wide"><span>Объект</span><b>Трёхкомнатная квартира</b></div>
+    <div class="cell"><span>Площадь</span><b>90,7 м²</b></div>
+    <div class="cell full" id="load"><span id="loadt">Черчу план</span><b id="loadn" role="status">0 %</b><i id="loadb"></i></div>
+  </div>
+</aside>
+<p id="hint" class="sheet" role="status" hidden></p>
+<noscript><p class="sheet" style="position:fixed;inset:auto 16px 16px;padding:16px">Чтобы пройтись по квартире, нужен JavaScript.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

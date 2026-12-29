@@ -1,0 +1,133 @@
+{
+  "project": {
+    "title": "Демо-квартира",
+    "demo": true,
+    "ceiling": 2850,
+    "units": "мм; x на восток, y на север, z вверх; ноль в юго-западном углу гостиной"
+  },
+  "site": { "lat": 55.75, "north": 0, "storey": 12, "orientation": "условная: окна на юг", "sunHours": [7.5, 9.5, 11.5, 13.5, 15.5, 17.2] },
+  "shell": [[-400, -400], [9350, -400], [9350, 7400], [-400, 7400]],
+  "rooms": [
+    { "id": "living", "name": "Кухня-гостиная", "poly": [[0, 0], [5200, 0], [5200, 7000], [0, 7000]],
+      "floor": { "mat": "oak_plank", "dir": 90, "seed": 19 }, "wall": "paint.warm", "ceiling": "paint.white", "plinth": true, "probe": [2600, 3300, 1450] },
+    { "id": "bedroom", "name": "Спальня", "poly": [[5350, 0], [8950, 0], [8950, 4200], [5350, 4200]],
+      "floor": { "mat": "oak_plank", "dir": 90, "seed": 35 }, "wall": "paint.warm", "ceiling": "paint.white", "plinth": true, "probe": [6500, 2100, 1450] },
+    { "id": "hall", "name": "Прихожая", "poly": [[5350, 4350], [7050, 4350], [7050, 7000], [5350, 7000]],
+      "floor": { "mat": "tile_floor", "dir": 0 }, "wall": "paint.warm", "ceiling": "paint.white", "plinth": true, "probe": [5900, 5600, 1450] },
+    { "id": "bath", "name": "Ванная", "poly": [[7170, 4350], [8950, 4350], [8950, 7000], [7170, 7000]],
+      "floor": { "mat": "tile_floor", "dir": 0 }, "wall": "tile_wall", "ceiling": "paint.white", "ceilingHeight": 2600, "plinth": false, "probe": [7750, 5500, 1450] }
+  ],
+  "openings": [
+    { "id": "win-living", "kind": "window", "name": "Окно гостиной", "rect": [900, -400, 4300, 0], "z": [300, 2600], "sashes": [1, 1.25, 1], "room": "living" },
+    { "id": "win-bedroom", "kind": "window", "name": "Окно спальни", "rect": [6050, -400, 8250, 0], "z": [300, 2600], "sashes": [1, 1], "room": "bedroom" },
+    { "id": "portal", "kind": "portal", "name": "Проём в гостиную", "rect": [5200, 4600, 5350, 5600], "z": [0, 2850] },
+    { "id": "door-bedroom", "kind": "door", "name": "Дверь спальни", "rect": [5550, 4200, 6350, 4350], "z": [0, 2400], "hinge": "w", "into": "s", "angle": 92, "leaf": "paint.warm", "room": "bedroom" },
+    { "id": "door-bath", "kind": "pocket", "name": "Дверь ванной", "rect": [7050, 4500, 7170, 5250], "z": [0, 2400], "hinge": "n", "leaf": "lacquer.white", "room": "hall" },
+    { "id": "door-entry", "kind": "entry", "name": "Входная дверь", "rect": [5500, 7000, 6400, 7400], "z": [0, 2100], "leaf": "lacquer.graphite", "room": "hall" }
+  ],
+  "objects": [
+    { "id": "kitchen", "type": "kitchen", "room": "living", "name": "Кухонный гарнитур", "wall": "n", "from": 20, "to": 5180, "y": 7000, "note": "Орех и матовый грейж, столешница и фартук из кварца" },
+    { "id": "dining-table", "type": "dining_table", "room": "living", "name": "Обеденный стол", "at": [2450, 4700], "size": [1900, 900, 750], "rot": 0, "note": "Дубовый шпон, чёрная сталь" },
+    { "id": "chair-1", "type": "model", "model": "abo:B07TGC2DT5", "room": "living", "name": "Стул", "at": [1950, 4170], "rot": 180, "tris": 6500, "tex": 512, "tint": "#cfc3b2", "seat": 470 },
+    { "id": "chair-2", "type": "model", "model": "abo:B07TGC2DT5", "room": "living", "name": "Стул", "at": [2950, 4150], "rot": 174, "tris": 6500, "tex": 512, "tint": "#cfc3b2" },
+    { "id": "chair-3", "type": "model", "model": "abo:B07TGC2DT5", "room": "living", "name": "Стул", "at": [1950, 5260], "rot": 4, "tris": 6500, "tex": 512, "tint": "#cfc3b2" },
+    { "id": "chair-4", "type": "model", "model": "abo:B07TGC2DT5", "room": "living", "name": "Стул", "at": [2990, 5330], "rot": -16, "tris": 6500, "tex": 512, "tint": "#cfc3b2" },
+    { "id": "pendant-1", "type": "pendant", "room": "living", "name": "Подвесной светильник", "at": [1830, 4700], "drop": 1560, "group": "decor" },
+    { "id": "pendant-2", "type": "pendant", "room": "living", "name": "Подвесной светильник", "at": [2450, 4700], "drop": 1560, "group": "decor" },
+    { "id": "pendant-3", "type": "pendant", "room": "living", "name": "Подвесной светильник", "at": [3070, 4700], "drop": 1560, "group": "decor" },
+
+    { "id": "sofa", "type": "model", "model": "abo:B075NP5K3L", "room": "living", "name": "Диван", "at": [4700, 2020], "rot": -90, "tris": 15000, "tex": 1024, "tint": "#d8cdbd", "note": "Ткань, тёплый светло-серый" },
+    { "id": "pillow-1", "seed": 986, "type": "pillow", "room": "living", "name": "Подушка", "at": [4870, 1250, 440], "size": [480, 480, 150], "rot": -78, "lean": 66, "mat": "fabric.rust" },
+    { "id": "pillow-2", "seed": 219, "type": "pillow", "room": "living", "name": "Подушка", "at": [4850, 1590, 440], "size": [450, 450, 140], "rot": -96, "lean": 63, "mat": "fabric.linen" },
+    { "id": "pillow-3", "seed": 497, "type": "pillow", "room": "living", "name": "Подушка", "at": [4880, 2790, 440], "size": [480, 480, 150], "rot": -104, "lean": 66, "mat": "fabric.ink" },
+    { "id": "rug-living", "type": "model", "model": "abo:B07B4WH5K3", "room": "living", "name": "Ковёр", "at": [3150, 2020], "rot": 90, "tris": 1500, "tex": 1024, "tint": "#e6ddcf" },
+    { "id": "coffee-table", "type": "coffee_table", "room": "living", "name": "Журнальный столик", "at": [3150, 1980], "note": "Два травертиновых объёма: Ø800 и Ø480" },
+    { "id": "armchair", "type": "model", "model": "abo:B07QGSZ38G", "room": "living", "name": "Кресло", "at": [1700, 3080], "rot": 50, "tris": 12000, "tex": 1024, "tint": "#b7ab98" },
+    { "id": "floor-lamp", "type": "model", "model": "abo:B082XMFBY2", "room": "living", "name": "Торшер", "at": [4900, 3420], "rot": 0, "tris": 4500, "tex": 512, "group": "decor", "bulb": [0, 0, 1640, 95] },
+    { "id": "tv-wall", "type": "tv_wall", "room": "living", "name": "ТВ-зона", "y": [600, 3440], "note": "Травертин, консоль из ореха, скрытая подсветка" },
+    { "id": "plant-living", "type": "tree", "room": "living", "name": "Фикус", "at": [430, 260], "rot": 25 },
+    { "id": "art-living", "type": "art", "room": "living", "name": "Картина", "wall": "e", "at": [5200, 2020, 1720], "size": [1500, 1050], "img": "art1" },
+
+    { "id": "curtains-living", "seed": 50, "type": "curtains", "room": "living", "name": "Шторы гостиной", "y": 150, "from": 40, "to": 5160, "drapes": [[60, 760], [4440, 5140]], "sheers": [[760, 1650], [3560, 4440]] },
+    { "id": "curtains-bedroom", "seed": 2, "type": "curtains", "room": "bedroom", "name": "Шторы спальни", "y": 150, "from": 5390, "to": 8910, "drapes": [[5410, 6080], [8220, 8890]], "sheers": [[6080, 6760], [7560, 8220]], "mat": "fabric.drape" },
+
+    { "id": "bed", "type": "bed", "room": "bedroom", "name": "Кровать", "at": [8950, 1780], "size": [1800, 2000], "headboard": [3180, 1180], "note": "Спальное место 1800 × 2000" },
+    { "id": "nightstand-l", "type": "nightstand", "room": "bedroom", "name": "Тумба", "at": [8950, 540], "size": [420, 480, 260], "z": 280 },
+    { "id": "nightstand-r", "type": "nightstand", "room": "bedroom", "name": "Тумба", "at": [8950, 3020], "size": [420, 480, 260], "z": 280 },
+    { "id": "bed-lamp-l", "type": "globe_pendant", "room": "bedroom", "name": "Прикроватный светильник", "at": [8640, 540], "drop": 1050, "r": 85, "group": "decor" },
+    { "id": "bed-lamp-r", "type": "globe_pendant", "room": "bedroom", "name": "Прикроватный светильник", "at": [8640, 3020], "drop": 1050, "r": 85, "group": "decor" },
+    { "id": "rug-bedroom", "type": "model", "model": "abo:B07B4WKQHJ", "room": "bedroom", "name": "Ковёр", "at": [7330, 1870], "rot": 90, "scale": 0.9, "tris": 1500, "tex": 1024, "tint": "#e2d8c8" },
+    { "id": "wardrobe", "type": "wardrobe", "room": "bedroom", "name": "Шкаф в спальне", "wall": "n", "from": 6560, "to": 8950, "y": 4200, "depth": 600, "doors": 5, "front": "lacquer.greige" },
+    { "id": "dresser", "type": "dresser", "room": "bedroom", "name": "Комод", "wall": "w", "x": 5350, "from": 1080, "to": 2580, "depth": 420, "h": 720 },
+    { "id": "mirror-bedroom", "type": "mirror_round", "room": "bedroom", "name": "Зеркало", "wall": "w", "at": [5350, 1500, 1480], "r": 430 },
+
+    { "id": "closet", "type": "wardrobe", "room": "hall", "name": "Шкаф в прихожей", "wall": "e", "from": 5440, "to": 7000, "x": 7050, "depth": 560, "doors": 3, "front": "lacquer.greige" },
+    { "id": "mirror-hall", "type": "mirror", "room": "hall", "name": "Зеркало в рост", "wall": "w", "at": [5350, 6250, 1230], "size": [700, 2100] },
+    { "id": "doormat", "type": "doormat", "room": "hall", "name": "Коврик", "at": [5950, 6620], "size": [760, 460] },
+
+    { "id": "vanity", "type": "vanity", "room": "bath", "name": "Тумба с раковиной", "x": 8950, "from": 4400, "to": 5300, "depth": 480 },
+    { "id": "bath-mirror", "type": "mirror_lit", "room": "bath", "name": "Зеркало с подсветкой", "wall": "e", "at": [8950, 4850, 1560], "size": [800, 1000], "group": "led" },
+    { "id": "toilet", "type": "toilet", "room": "bath", "name": "Подвесной унитаз", "x": 8950, "y": 5700, "paper": [5300, 200, 660] },
+    { "id": "shower", "type": "shower", "room": "bath", "name": "Душевая", "y": [6130, 7000], "glass": [7950, 8950] },
+    { "id": "towel-rail", "type": "towel_rail", "room": "bath", "name": "Полотенцесушитель", "wall": "w", "at": [7170, 5720, 1150], "size": [500, 900] }
+  ],
+  "decor": [
+    { "type": "vase", "at": [2140, 4760, 750], "model": "abo:B075HWDTMM", "room": "living", "tris": 1800, "branches": true },
+    { "type": "bowl", "at": [2820, 4640, 750], "room": "living" },
+    { "type": "books", "at": [3020, 1850, 320], "room": "living", "rot": 12, "n": 3 },
+    { "type": "vase", "at": [230, 1050, 470], "model": "abo:B07QD6ZV9Q", "room": "living", "tris": 1200, "scale": 1.1 },
+    { "type": "books", "at": [215, 3080, 470], "room": "living", "rot": 90, "n": 4 },
+    { "type": "vase", "at": [5560, 1230, 720], "model": "abo:B075HXLWTN", "room": "bedroom", "tris": 1800 },
+    { "type": "books", "at": [5560, 2330, 720], "room": "bedroom", "rot": 96, "n": 3 },
+    { "type": "books", "at": [8800, 470, 540], "room": "bedroom", "rot": 84, "n": 2 },
+    { "type": "plant", "at": [8780, 3060, 540], "model": "ph:plant.table", "room": "bedroom", "tris": 3500, "scale": 0.72 }
+  ],
+  "lights": {
+    "groups": [
+      { "id": "general", "name": "Общий свет", "kelvin": 3000 },
+      { "id": "led", "name": "Подсветка", "kelvin": 2700 },
+      { "id": "decor", "name": "Лампы", "kelvin": 2700 }
+    ],
+    "spots": [
+      { "room": "living", "at": [[1450, 6050], [2600, 6050], [3750, 6050]], "lm": 850 },
+      { "room": "bedroom", "at": [[6000, 1050], [6000, 2350], [7600, 2950], [6250, 3650]], "lm": 700 },
+      { "room": "hall", "at": [[5900, 4900], [5900, 6000]], "lm": 480 },
+      { "room": "bath", "at": [[7750, 4950], [7750, 5750], [8060, 6560]], "lm": 420 }
+    ],
+    "track": { "room": "living", "path": [[1250, 800], [1250, 3750], [3950, 3750], [3950, 800]], "heads": [[1250, 1200], [1250, 2050], [1250, 2900], [3950, 1300], [3950, 2750], [2100, 3750], [3100, 3750]], "lm": 950 }
+  },
+  "electrics": {
+    "switches": [
+      { "id": "sw-living", "room": "living", "at": [5200, 4420, 950], "wall": "e", "groups": ["general", "led", "decor"] },
+      { "id": "sw-bedroom", "room": "bedroom", "at": [6480, 4200, 950], "wall": "n", "groups": ["general", "led", "decor"] },
+      { "id": "sw-hall", "room": "hall", "at": [5350, 5720, 950], "wall": "w", "groups": ["general", "led"] },
+      { "id": "sw-bath", "room": "bath", "at": [7170, 5360, 950], "wall": "w", "groups": ["general", "led"] }
+    ],
+    "sockets": [
+      { "room": "living", "at": [5200, 3700, 300], "wall": "e", "n": 2 },
+      { "room": "living", "at": [5200, 560, 300], "wall": "e", "n": 2 },
+      { "room": "living", "at": [0, 3780, 300], "wall": "w", "n": 3 },
+      { "room": "bedroom", "at": [8950, 160, 300], "wall": "e", "n": 1 },
+      { "room": "bedroom", "at": [5350, 2900, 300], "wall": "w", "n": 2 },
+      { "room": "hall", "at": [5350, 5800, 300], "wall": "w", "n": 1 }
+    ]
+  },
+  "variants": {
+    "floor": [
+      { "id": "plank", "name": "Дуб натуральный, доска", "mat": "oak_plank", "dir": 90, "rooms": ["living", "bedroom"] },
+      { "id": "herring", "name": "Дуб, английская ёлка", "mat": "oak_herring", "dir": 0, "rooms": ["living", "bedroom"] },
+      { "id": "smoked", "name": "Копчёный дуб, доска", "mat": "oak_smoked", "dir": 90, "rooms": ["living", "bedroom"] },
+      { "id": "stone", "name": "Керамогранит 600×600", "mat": "tile_floor", "dir": 0, "rooms": ["living", "bedroom"] }
+    ]
+  },
+  "views": [
+    { "id": "entry", "name": "От входа", "room": "living", "pos": [4950, 5350, 1550], "look": [1250, 1350, 1050], "fov": 74 },
+    { "id": "sofa", "name": "С дивана", "room": "living", "pos": [4420, 2150, 1080], "look": [300, 2250, 1150], "fov": 72 },
+    { "id": "kitchen", "name": "Кухня", "room": "living", "pos": [3850, 2650, 1500], "look": [1950, 6900, 1150], "fov": 66 },
+    { "id": "window", "name": "Гостиная к окну", "room": "living", "pos": [3980, 5950, 1550], "look": [1900, 700, 1080], "fov": 74 },
+    { "id": "bedroom", "name": "Спальня", "room": "bedroom", "pos": [5950, 3480, 1500], "look": [8300, 900, 1050], "fov": 80 },
+    { "id": "bed", "name": "С кровати", "room": "bedroom", "pos": [8350, 1780, 1080], "look": [5500, 1900, 1050], "fov": 76 },
+    { "id": "hall", "name": "Прихожая", "room": "hall", "pos": [5470, 4640, 1500], "look": [6600, 6700, 1060], "fov": 90 },
+    { "id": "bath", "name": "Ванная", "room": "bath", "pos": [7350, 4520, 1550], "look": [8600, 6500, 950], "fov": 82 }
+  ]
+}

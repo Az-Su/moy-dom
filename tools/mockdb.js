@@ -1,0 +1,8 @@
+// мок базы: задержка, кэш-снимок сначала, замороженные данные
+(()=>{const D=new Map(JSON.parse(localStorage.getItem('__db')||'[]')),subs=[];const save=()=>localStorage.setItem('__db',JSON.stringify([...D]));const fz=o=>{if(o&&typeof o==='object'){Object.values(o).forEach(fz);Object.freeze(o)}return o};
+const seg=p=>p.split('/').length;const snapD=(p,c)=>({id:p.split('/').pop(),exists:D.has(p),data:()=>D.has(p)?fz(JSON.parse(JSON.stringify(D.get(p)))):undefined,metadata:{fromCache:!!c}});
+const snapC=(p,c)=>({docs:[...D.keys()].filter(k=>k.startsWith(p+'/')&&seg(k)===seg(p)+1).map(k=>snapD(k,c)),metadata:{fromCache:!!c}});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));const fire=()=>subs.forEach(s=>s.f(s.snap()));window.__dbfire=(p,v)=>{D.set(p,v);save();fire()};window.__dbdump=()=>[...D];
+const on=(snap,f)=>{const s={f,snap:()=>snap(false)};setTimeout(()=>f(snap(true)),60);setTimeout(()=>{f(snap(false));subs.push(s)},700);return()=>subs.splice(subs.indexOf(s),1)};
+const db=Object.freeze({doc(p){if(seg(p)%2)throw new Error('odd '+p);return{get:async()=>{await wait(300);return snapD(p)},set:async v=>{await wait(200);JSON.stringify(v);D.set(p,JSON.parse(JSON.stringify(v)));save();fire()},update:async v=>{D.set(p,{...D.get(p),...v});save();fire()},delete:async()=>{await wait(200);D.delete(p);save();fire()},onSnapshot:(f)=>on(c=>snapD(p,c),f)}},collection(p){if(seg(p)%2===0)throw new Error('even '+p);return{onSnapshot:f=>on(c=>snapC(p,c),f)}}});
+window.claude={use:async n=>{await wait(500);return n==='db'?db:n==='downloads'?Object.freeze({save:async o=>{window.__saved=[o.filename,o.data.size];}}):null}};})();

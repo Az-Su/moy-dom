@@ -1,0 +1,6 @@
+# собранное и чужое: в разнице между версиями и в статистике языков не показывать
+viewer/data/** -diff linguist-generated
+viewer/vendor/** -diff linguist-vendored
+viewer/fonts/** binary
+kit/** -diff linguist-generated
+design/** linguist-documentation

@@ -1,0 +1,6 @@
+# собирается заново: bash tools/setup.sh, затем bash tools/make.sh geo
+build/
+.venv/
+__pycache__/
+node_modules/
+.DS_Store

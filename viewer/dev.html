@@ -1,0 +1,2 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;background:#e9ecea}#w{position:fixed;inset:0}#gl{width:100%;height:100%;display:block}</style></head><body><div id="w"><canvas id="gl"></canvas></div>
+<script type="module">import { boot, app } from './js/main.js'; window.err=[]; addEventListener('error',e=>err.push(e.message)); addEventListener('unhandledrejection',e=>err.push(String(e.reason&&e.reason.stack||e.reason))); app.hold=true; boot({hour: window.__HOUR}).catch(e=>{err.push(e.stack);console.error(e)});</script></body></html>
